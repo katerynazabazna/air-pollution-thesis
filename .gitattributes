@@ -1,0 +1,24 @@
+# Normalize line endings across Windows and macOS
+* text=auto
+
+# Force Unix line endings for Python and notebooks
+*.py text eol=lf
+*.ipynb text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.txt text eol=lf
+*.env text eol=lf
+
+# Binary files — no line ending conversion
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.parquet binary
+*.pkl binary
+*.joblib binary

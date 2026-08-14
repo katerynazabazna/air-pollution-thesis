@@ -1,0 +1,69 @@
+"""
+ML model training and evaluation pipelines.
+"""
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import TimeSeriesSplit
+
+
+def time_series_train_test_split(
+    df: pd.DataFrame,
+    target_col: str,
+    feature_cols: list[str],
+    test_size: float = 0.2,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
+    """Split into train/test preserving temporal order (no random shuffling)."""
+    split_idx = int(len(df) * (1 - test_size))
+    train = df.iloc[:split_idx]
+    test = df.iloc[split_idx:]
+    return (
+        train[feature_cols],
+        test[feature_cols],
+        train[target_col],
+        test[target_col],
+    )
+
+
+def evaluate_model(y_true: pd.Series, y_pred: np.ndarray) -> dict:
+    """Return a dict of regression metrics."""
+    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+    mae = mean_absolute_error(y_true, y_pred)
+    r2 = r2_score(y_true, y_pred)
+    # MAPE — avoid division by zero
+    mask = y_true != 0
+    mape = np.mean(np.abs((y_true[mask] - y_pred[mask]) / y_true[mask])) * 100
+    return {"RMSE": round(rmse, 4), "MAE": round(mae, 4), "R2": round(r2, 4), "MAPE": round(mape, 2)}
+
+
+def cross_validate_ts(
+    model,
+    X: pd.DataFrame,
+    y: pd.Series,
+    n_splits: int = 5,
+) -> pd.DataFrame:
+    """Time-series cross-validation with expanding window."""
+    tscv = TimeSeriesSplit(n_splits=n_splits)
+    results = []
+    for fold, (train_idx, val_idx) in enumerate(tscv.split(X)):
+        model.fit(X.iloc[train_idx], y.iloc[train_idx])
+        preds = model.predict(X.iloc[val_idx])
+        metrics = evaluate_model(y.iloc[val_idx], preds)
+        metrics["fold"] = fold
+        results.append(metrics)
+    return pd.DataFrame(results)
+
+
+def save_model(model, path: Path, model_name: str) -> Path:
+    """Serialize a trained model to disk."""
+    out_path = path / f"{model_name}.joblib"
+    joblib.dump(model, out_path)
+    return out_path
+
+
+def load_model(path: Path):
+    """Load a serialized model from disk."""
+    return joblib.load(path)

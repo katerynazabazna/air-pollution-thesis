@@ -1,0 +1,47 @@
+name: air-pollution-thesis
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+
+  # Jupyter
+  - jupyterlab
+  - notebook
+  - ipykernel
+  - nbconvert
+  - nbstripout
+
+  # Data handling
+  - pandas>=2.0
+  - numpy
+  - pyarrow
+  - dask
+  - dask-dataframe
+  - duckdb
+
+  # Visualization
+  - matplotlib
+  - seaborn
+  - plotly
+  - folium
+
+  # Time-series
+  - statsmodels
+  - prophet
+
+  # Machine learning
+  - scikit-learn
+  - xgboost
+  - lightgbm
+  - shap
+
+  # Utilities
+  - python-dotenv
+  - pyyaml
+  - tqdm
+  - pytest
+
+  # Code quality
+  - black
+  - isort

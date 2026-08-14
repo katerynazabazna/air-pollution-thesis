@@ -1,0 +1,75 @@
+# ============================================================
+# Data — NEVER commit raw or processed data (46GB lives on OneDrive)
+# ============================================================
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Models — serialized files can be very large
+models/trained/*
+!models/trained/.gitkeep
+
+# ============================================================
+# Notebook scratch area and outputs
+# ============================================================
+notebooks/scratch/*
+!notebooks/scratch/.gitkeep
+outputs/reports/*
+!outputs/reports/.gitkeep
+
+# ============================================================
+# Environment and secrets
+# ============================================================
+.env
+.venv/
+venv/
+env/
+conda-env/
+*.conda
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ============================================================
+# Jupyter
+# ============================================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ============================================================
+# OS files
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# ============================================================
+# Logs
+# ============================================================
+logs/
+*.log
+
+# ============================================================
+# IDE
+# ============================================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

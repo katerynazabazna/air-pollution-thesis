@@ -1,0 +1,10 @@
+pollutant,metric,guideline_value,unit,source,year
+pm25,annual_mean,5,µg/m³,WHO,2021
+pm25,24h_mean,15,µg/m³,WHO,2021
+pm10,annual_mean,15,µg/m³,WHO,2021
+pm10,24h_mean,45,µg/m³,WHO,2021
+no2,annual_mean,10,µg/m³,WHO,2021
+no2,24h_mean,25,µg/m³,WHO,2021
+o3,peak_season_mean,60,µg/m³,WHO,2021
+co,24h_mean,4,mg/m³,WHO,2021
+so2,24h_mean,40,µg/m³,WHO,2021

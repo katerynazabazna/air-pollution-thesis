@@ -1,0 +1,2 @@
+sensor_id,sensor_name,latitude,longitude,country_code,country,city,deployment_date,is_active
+# Fill this file after inspecting the raw data in notebook 01_01_raw_data_survey.ipynb
