@@ -8,16 +8,16 @@ import numpy as np
 import pandas as pd
 
 
-POLLUTANT_COLS = ["pm25", "pm10", "no2", "o3", "co", "so2"]
+POLLUTANT_COLS = ["pm2_5", "pm10"]
+ENVIRONMENTAL_COLS = ["temp", "humidity", "pressure"]
 
 # Physical upper bounds — readings above these are sensor errors
 PHYSICAL_LIMITS = {
-    "pm25": 1000.0,   # µg/m³
-    "pm10": 2000.0,
-    "no2": 2000.0,
-    "o3": 600.0,
-    "co": 150.0,      # mg/m³
-    "so2": 2000.0,
+    "pm2_5": 1000.0,  # µg/m³
+    "pm10":  2000.0,
+    "temp":  70.0,    # °C
+    "humidity": 100.0,
+    "pressure": 110000.0,  # Pa
 }
 
 

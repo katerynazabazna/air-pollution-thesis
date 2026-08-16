@@ -3,12 +3,18 @@ project:
   version: "0.1.0"
 
 data:
-  # Expected pollutant columns in the raw dataset
-  pollutants: [pm25, pm10, no2, o3, co, so2]
-  # Temporal resolution of raw data in minutes
-  temporal_resolution_minutes: 3
-  # Approximate raw data size
-  raw_size_gb: 46
+  # Column names exactly as they appear in the raw CSV files
+  pollutants: [pm2_5, pm10]
+  environmental: [temp, humidity, pressure]
+  timestamp_col: time
+  timestamp_format: "%Y/%m/%d %H:%M:%S"
+  # File naming convention: data_SENSORID.csv
+  file_pattern: "data_*.csv"
+  # Dataset statistics
+  sensor_count: 9877
+  raw_size_gb: 188
+  # Approximate reading interval in seconds
+  reading_interval_seconds: 15
 
 who_limits:
   # WHO 2021 Air Quality Guidelines (annual mean, µg/m³)
