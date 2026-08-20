@@ -34,7 +34,7 @@ if _data_root_env is None:
         "THESIS_DATA_ROOT is not set. "
         "Copy .env.example to .env and set the path to your local data folder.\n"
         "  Windows: C:/Users/I585828/OneDrive - SAP SE/THESIS/data\n"
-        "  Mac:     /Users/katerynazabazna/THESIS/data"
+        "  Mac:     /Users/katerynazabazna/THESIS/air-pollution-thesis/data"
     )
 
 DATA_ROOT       = Path(_data_root_env)
