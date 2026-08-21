@@ -29,14 +29,40 @@ def time_series_train_test_split(
 
 
 def evaluate_model(y_true: pd.Series, y_pred: np.ndarray) -> dict:
-    """Return a dict of regression metrics."""
+    """Return a dict of regression metrics.
+
+    MAPE excludes actuals <= 1.0 µg/m³ to avoid division by near-zero values
+    inflating the percentage error (common in clean-air sensors).
+    SMAPE uses the symmetric formulation so near-zero actuals don't dominate.
+    """
     rmse = np.sqrt(mean_squared_error(y_true, y_pred))
-    mae = mean_absolute_error(y_true, y_pred)
-    r2 = r2_score(y_true, y_pred)
-    # MAPE — avoid division by zero
-    mask = y_true != 0
-    mape = np.mean(np.abs((y_true[mask] - y_pred[mask]) / y_true[mask])) * 100
-    return {"RMSE": round(rmse, 4), "MAE": round(mae, 4), "R2": round(r2, 4), "MAPE": round(mape, 2)}
+    mae  = mean_absolute_error(y_true, y_pred)
+    r2   = r2_score(y_true, y_pred)
+
+    y_true_arr = np.asarray(y_true)
+    y_pred_arr = np.asarray(y_pred)
+
+    # MAPE — only on rows where actual > 1.0 µg/m³
+    mask = y_true_arr > 1.0
+    if mask.sum() > 0:
+        mape = np.mean(np.abs(
+            (y_true_arr[mask] - y_pred_arr[mask]) / y_true_arr[mask]
+        )) * 100
+    else:
+        mape = np.nan
+
+    # SMAPE — symmetric, stable near zero
+    denom = (np.abs(y_true_arr) + np.abs(y_pred_arr)) / 2
+    safe  = denom > 0
+    smape = np.mean(np.abs(y_true_arr[safe] - y_pred_arr[safe]) / denom[safe]) * 100
+
+    return {
+        "RMSE":  round(rmse,  4),
+        "MAE":   round(mae,   4),
+        "R2":    round(r2,    4),
+        "MAPE":  round(mape,  2),
+        "SMAPE": round(smape, 2),
+    }
 
 
 def cross_validate_ts(
