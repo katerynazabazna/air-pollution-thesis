@@ -84,3 +84,36 @@ def add_rolling_features(
             lambda x: x.rolling(w_periods, min_periods=1).std()
         )
     return df
+
+
+def add_sensor_baseline_features(
+    df: pd.DataFrame,
+    target_col: str = "pm25",
+    group_col: str = "sensor_id",
+    train_mask: "pd.Series | None" = None,
+) -> pd.DataFrame:
+    """Add per-sensor mean and std computed on the training rows only.
+
+    train_mask is a boolean Series aligned with df.index marking train rows.
+    If None, statistics are computed on the full df (use only for inference).
+    These give the model a 'baseline level' prior for each sensor so it does
+    not rely solely on recent lags when pollution level shifts between sensors.
+    """
+    df = df.copy()
+    if train_mask is not None:
+        stats = (
+            df.loc[train_mask]
+            .groupby(group_col)[target_col]
+            .agg(["mean", "std"])
+            .rename(columns={"mean": f"sensor_{target_col}_mean",
+                             "std":  f"sensor_{target_col}_std"})
+        )
+    else:
+        stats = (
+            df.groupby(group_col)[target_col]
+            .agg(["mean", "std"])
+            .rename(columns={"mean": f"sensor_{target_col}_mean",
+                             "std":  f"sensor_{target_col}_std"})
+        )
+    df = df.merge(stats, on=group_col, how="left")
+    return df
