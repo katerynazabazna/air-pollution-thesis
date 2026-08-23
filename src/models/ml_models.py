@@ -37,7 +37,14 @@ def evaluate_model(y_true: pd.Series, y_pred: np.ndarray) -> dict:
     """
     rmse = np.sqrt(mean_squared_error(y_true, y_pred))
     mae  = mean_absolute_error(y_true, y_pred)
-    r2   = r2_score(y_true, y_pred)
+
+    # r2_score is undefined (and can be wildly negative) when the test set has
+    # near-zero variance — the denominator SS_tot ≈ 0 causes numerical blow-up.
+    y_true_arr_r2 = np.asarray(y_true, dtype=float)
+    if y_true_arr_r2.std() < 1e-6:
+        r2 = np.nan
+    else:
+        r2 = r2_score(y_true, y_pred)
 
     y_true_arr = np.asarray(y_true)
     y_pred_arr = np.asarray(y_pred)
@@ -57,10 +64,10 @@ def evaluate_model(y_true: pd.Series, y_pred: np.ndarray) -> dict:
     smape = np.mean(np.abs(y_true_arr[safe] - y_pred_arr[safe]) / denom[safe]) * 100
 
     return {
-        "RMSE":  round(rmse,  4),
-        "MAE":   round(mae,   4),
-        "R2":    round(r2,    4),
-        "MAPE":  round(mape,  2),
+        "RMSE":  round(rmse, 4),
+        "MAE":   round(mae,  4),
+        "R2":    round(r2,   4) if not np.isnan(r2) else np.nan,
+        "MAPE":  round(mape, 2) if not np.isnan(mape) else np.nan,
         "SMAPE": round(smape, 2),
     }
 
