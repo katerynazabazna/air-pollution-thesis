@@ -12,9 +12,8 @@ data:
   file_pattern: "data_*.csv"
   # Dataset statistics
   sensor_count: 9877
-  raw_size_gb: 188
   # Approximate reading interval in seconds
-  reading_interval_seconds: 15
+  reading_interval_seconds: 180
 
 who_limits:
   # WHO 2021 Air Quality Guidelines (annual mean, µg/m³)

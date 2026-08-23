@@ -9,7 +9,7 @@ Complete reference for all columns in the air pollution sensor dataset.
 ## Raw Readings Schema
 
 Each sensor has its own CSV file named `data_SENSORID.csv` (e.g. `data_10001302.csv`).
-Total: **9,877 files**, **188 GB**, readings from **2022 onwards**, interval **~15 seconds**.
+Total: **9,877 files**, **~46 GB**, readings from **October 2018** (a small number of test/pilot sensors) with the main network operational from **2022 onwards**, interval **~3 minutes**.
 
 | Column | Data Type | Description | Units | Nullable |
 |--------|-----------|-------------|-------|----------|
@@ -37,8 +37,6 @@ Total: **9,877 files**, **188 GB**, readings from **2022 onwards**, interval **~
 | deployment_date | date | Date sensor became operational |
 | is_active | boolean | Whether sensor is currently reporting |
 
-> This file needs to be populated from the sensor manufacturer's metadata.
-
 ---
 
 ## WHO Air Quality Guidelines (`data/external/who_air_quality_limits.csv`)
@@ -54,7 +52,7 @@ Total: **9,877 files**, **188 GB**, readings from **2022 onwards**, interval **~
 
 ## Derived / Engineered Features
 
-Created during feature engineering (`notebooks/05_ml_modeling/05_01_feature_engineering.ipynb`).
+Created during feature engineering (`notebooks/04_ml_models/04_01_ml_forecasting.ipynb`).
 
 | Column | Description |
 |--------|-------------|
@@ -64,6 +62,6 @@ Created during feature engineering (`notebooks/05_ml_modeling/05_01_feature_engi
 | month | Month (1–12) |
 | is_weekend | True if Saturday or Sunday |
 | season | 0=Winter, 1=Spring, 2=Summer, 3=Autumn |
-| pm2_5_lag_1h | PM2.5 value 1 hour ago (240 readings at 15s interval) |
+| pm2_5_lag_1h | PM2.5 value 1 hour ago (20 readings at 3-min interval) |
 | pm2_5_lag_24h | PM2.5 value 24 hours ago |
 | pm2_5_roll_24h_mean | 24-hour rolling average of PM2.5 |

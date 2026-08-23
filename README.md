@@ -12,7 +12,7 @@ using ~46 GB of worldwide sensor data from a citizen-science network of ~9,877 s
 | **Student** | Kateryna Zabazna |
 | **Stack** | Python 3.13 · Jupyter · DuckDB · Dask · LightGBM · XGBoost · Prophet |
 | **Raw data** | ~46 GB CSV (OneDrive, not in git) → 72 GB Parquet (local, not in git) |
-| **Sensors** | 9,877 worldwide · 4.2 billion hourly readings · July 2019 – August 2026 |
+| **Sensors** | 9,877 worldwide · 4.2 billion hourly readings · October 2018 – August 2026 (pilot sensors from Oct 2018; main network from 2022) |
 | **Best model** | XGBoost · RMSE = 4.68 µg/m³ · R² = 0.783 · MAPE = 26.4% |
 | **Thesis doc** | `thesis/` |
 
@@ -120,7 +120,7 @@ air-pollution-thesis/
 │   ├── models/                    # Trained model files — local, NOT in git
 │   │   ├── lgbm_pm25_1h.joblib        # LightGBM 1h-ahead forecaster
 │   │   └── xgb_pm25_1h.joblib         # XGBoost 1h-ahead forecaster (best model)
-│   └── Sensors_NoSensitiveData.csv  # 3,534-sensor registry with coordinates + last PM2.5
+│   └── Sensors_NoSensitiveData.csv  # 3,534 sensors with defined coordinates + last PM2.5 (remaining ~6,343 sensors have no registered coordinates)
 │
 ├── outputs/                       # All analysis outputs — git-tracked
 │   ├── figures/                   # 41 publication-quality PNG figures (01_* to 05_*)
@@ -136,8 +136,7 @@ air-pollution-thesis/
 │   └── methodology_notes.md       # Analytical decisions log (transforms, splits, metrics)
 │
 └── thesis/
-    ├── Chapter_4_Results.md       # Results chapter (text)
-    └── Chapter_4_Results.html     # Results chapter with all figures embedded (open in browser)
+    └── Chapter_4_Results.md       # Results chapter (text)
 ```
 
 ---
@@ -147,7 +146,7 @@ air-pollution-thesis/
 ```
 OneDrive (46 GB)          data/interim/              data/processed/
 9,877 × CSV files   →    per-sensor Parquet    →    year=YYYY/month=MM/
-(raw 15-sec readings)    (cleaned, filtered)        Parquet partitions (72 GB)
+(raw 3-min readings)    (cleaned, filtered)        Parquet partitions (72 GB)
         ↓                                                    ↓
   01_01 survey                                     DuckDB SQL queries
   01_02 cleaning                                   (used by all notebooks)
@@ -270,9 +269,8 @@ git add environment.yml && git commit -m "add <package> to environment"
 
 ## Thesis Outputs
 
-The full results chapter with all embedded figures is at:
+The results chapter is at:
 
 ```
-thesis/Chapter_4_Results.html   ← open in any browser, fully self-contained
 thesis/Chapter_4_Results.md     ← plain text version
 ```

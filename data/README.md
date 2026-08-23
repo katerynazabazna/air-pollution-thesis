@@ -24,12 +24,12 @@ This directory contains **placeholder folders only**. The actual data is stored 
 ## Data Source
 
 - **Dataset:** Air pollution sensor readings from worldwide sensors (manufacturer: [fill in])
-- **Download date:** [fill in]
-- **Coverage:** Global, approximately [N] sensors, [N] countries
+- **Download date:** 16 August 2026
+- **Coverage:** Global, 9,877 sensors, 62 countries
 - **Temporal resolution:** Every 3 minutes
-- **Date range:** [fill in start] to [fill in end]
+- **Date range:** October 2018 (pilot sensors) – August 2026; main network from 2022
 - **Raw size:** ~46 GB
-- **Format:** [CSV / JSON — fill in]
+- **Format:** CSV
 
 ---
 
