@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 # Load .env from repo root
 _REPO_ROOT = Path(__file__).parent.parent
-load_dotenv(_REPO_ROOT / ".env")
+load_dotenv(_REPO_ROOT / ".env", override=True)
 
 # ── Repository paths (same on all machines) ──────────────────────────────────
 REPO_ROOT       = _REPO_ROOT
